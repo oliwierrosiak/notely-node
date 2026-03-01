@@ -1,6 +1,6 @@
 import s3Upload from "../s3/s3Upload.js"
 import imgCompressor from "../sharp/imgCompressor.js"
-import tempCleaner from "../tempCleaners/boardMediaTempCleaner.js"
+import tempCleaner from "../helpers/boardMediaTempCleaner.js"
 import videoCompressor from "../videoCompressor/videoCompressor.js"
 
 async function postBoardImg(req,res)

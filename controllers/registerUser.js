@@ -1,7 +1,7 @@
 import { User, RefreshToken } from "../db/dbConfig.js"
 import imgCompressor from "../sharp/imgCompressor.js"
 import s3Upload from "../s3/s3Upload.js"
-import tempCleaner from "../tempCleaners/boardMediaTempCleaner.js"
+import tempCleaner from "../helpers/boardMediaTempCleaner.js"
 import createTokens from "../auth/createTokens.js"
 
 async function uploadImg(img)

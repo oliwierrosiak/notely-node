@@ -1,7 +1,7 @@
 import { User } from "../db/dbConfig.js"
 import imgCompressor from "../sharp/imgCompressor.js"
 import s3Upload from "../s3/s3Upload.js"
-import tempCleaner from "../tempCleaners/boardMediaTempCleaner.js"
+import tempCleaner from "../helpers/boardMediaTempCleaner.js"
 import s3Delete from "../s3/s3Delete.js"
 
 async function updateUserPhoto(req,res)
@@ -25,7 +25,6 @@ async function updateUserPhoto(req,res)
 
         await user.save()
         res.sendStatus(200)
-
         tempCleaner('userImgTemp','userImg')
     }
     catch(ex)
