@@ -5,8 +5,8 @@ import videoCompressor from "../videoCompressor/videoCompressor.js"
 
 async function postBoardImg(req,res)
 {
-    try
-    {
+    // try
+    // {
         let file
         if(req.file.mimetype.includes('image/'))
         {
@@ -25,12 +25,12 @@ async function postBoardImg(req,res)
         const link = `${process.env.R2_PUBLIC_URL}/boardMedia/${file.filename}${file.extension}`
         res.status(200).json({link,mimetype:file.mimetype})
         tempCleaner('boardMediaTemp','boardMedia')
-    }
-    catch(ex)
-    {
-        console.log(ex)
-        res.sendStatus(500)
-    }
+    // }
+    // catch(ex)
+    // {
+    //     console.log(ex)
+    //     res.sendStatus(500)
+    // }
 }
 
 export default postBoardImg
