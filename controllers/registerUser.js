@@ -23,7 +23,7 @@ async function registerUser(req,res)
         if(req.file)
         {
             img = await imgCompressor(req.file,'userImg')
-            link = `https://interactive-board-storage.s3.eu-north-1.amazonaws.com/userImg/${img.filename}${img.extension}`
+            link = `${process.env.R2_PUBLIC_URL}/userImg/${img.filename}${img.extension}`
         }
 
         const user = new User({

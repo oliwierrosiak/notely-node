@@ -21,7 +21,7 @@ async function postBoardImg(req,res)
             throw new Error()
         }
         await s3Upload(file.path,`boardMedia/${file.filename}${file.extension}`,file.mimetype)
-        const link = `https://interactive-board-storage.s3.eu-north-1.amazonaws.com/boardMedia/${file.filename}${file.extension}`
+        const link = `${process.env.R2_PUBLIC_URL}/boardMedia/${file.filename}${file.extension}`
         res.status(200).json({link,mimetype:file.mimetype})
         tempCleaner('boardMediaTemp','boardMedia')
     }

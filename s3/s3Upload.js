@@ -6,7 +6,7 @@ function s3Upload(file,name,mimetype)
 {
     const buffer = fs.readFileSync(file)
     const command = new PutObjectCommand({
-        Bucket:process.env.AWS_BUCKET_NAME,
+        Bucket:process.env.R2_BUCKET_NAME,
         Key:name,
         Body:buffer,
         ContentType:mimetype

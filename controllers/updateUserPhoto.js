@@ -14,12 +14,12 @@ async function updateUserPhoto(req,res)
 
         await s3Upload(img.path,`userImg/${img.filename}${img.extension}`,img.mimetype)
 
-        if(user.img && user.img.includes('.amazonaws.com'))
+        if(user.img && user.img.includes(`${process.env.R2_PUBLIC_URL}`))
         {
-            await s3Delete(user.img.split(`${process.env.AWS_ADDRESS}/`)[1])
+            await s3Delete(user.img.split(`${process.env.R2_PUBLIC_URL}/`)[1])
         }
 
-        const link = `https://interactive-board-storage.s3.eu-north-1.amazonaws.com/userImg/${img.filename}${img.extension}`
+        const link = `${process.env.R2_PUBLIC_URL}/userImg/${img.filename}${img.extension}`
 
         user.img = link
 

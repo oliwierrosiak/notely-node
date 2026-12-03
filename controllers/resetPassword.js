@@ -27,7 +27,7 @@ async function resetPassword(req,res)
                 <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
                 <tr>
                     <td align="center" style="background-color:#02735E;padding:30px;">
-                        <img src="https://interactive-board-storage.s3.eu-north-1.amazonaws.com/notely.png" alt="Notely logo" width="150" style="display:block;margin-bottom:15px;" />
+                        <img src="${process.env.R2_PUBLIC_URL}/notely.png" alt="Notely logo" width="150" style="display:block;margin-bottom:15px;" />
                         <h1 style="margin:0;font-size:22px;color:#ffffff;">Resetowanie Hasła</h1>
                     </td>
                 </tr>

@@ -4,7 +4,7 @@ import s3 from "./s3Config.js";
 function s3Delete(key)
 {
     const command = new DeleteObjectCommand({
-        Bucket:process.env.AWS_BUCKET_NAME,
+        Bucket:process.env.R2_BUCKET_NAME,
         Key:key
     })
 
